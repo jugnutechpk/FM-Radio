@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Listen to Pakistani radio stations online with JUGNU FM Radio.">
+  <title>JUGNU FM Radio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="JUGNU FM Radio home">
+      <span class="brand-mark">J</span>
+      <span>JUGNU <small>FM RADIO</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="live-pill"><i></i> ONLINE RADIO</span>
+      <button id="installBtn" class="install-btn" hidden>Install app</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR SOUND. YOUR PAKISTAN.</p>
+        <h1>Feel the rhythm<br><span>of Pakistan.</span></h1>
+        <p class="hero-sub">Your favourite Pakistani radio stations, all in one place.</p>
+        <a class="browse-link" href="#stations">Explore stations <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="disc"><div class="disc-center">J</div></div>
+        <div class="sound-wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      </div>
+    </section>
+
+    <section class="section-head" id="stations">
+      <div><p class="eyebrow">DISCOVER</p><h2>Radio stations</h2></div>
+      <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search stations..." aria-label="Search radio stations"></label>
+    </section>
+
+    <nav class="filters" aria-label="Filter stations">
+      <button class="filter active" data-filter="All">All stations</button>
+      <button class="filter" data-filter="News">News</button>
+      <button class="filter" data-filter="Music">Music</button>
+      <button class="filter" data-filter="Entertainment">Entertainment</button>
+      <button class="filter" data-filter="Talk">Talk</button>
+    </nav>
+
+    <div id="stationGrid" class="station-grid" aria-live="polite"></div>
+
+    <section class="note">
+      <span class="note-icon">i</span>
+      <p><strong>About live streams</strong><br>Station names are examples. Add each broadcaster's official, authorized streaming URL in <code>stations.js</code>. A station without a stream URL will appear in the directory but cannot play yet.</p>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© <span id="year"></span> JUGNU FM Radio</span><span>Made for radio lovers in Pakistan 🇵🇰</span></footer>
+
+  <section class="player" aria-label="Radio player">
+    <div class="now-playing">
+      <div class="station-avatar" id="playerAvatar">J</div>
+      <div class="now-text"><small>NOW SELECTED</small><strong id="playerName">Choose a station</strong><span id="playerStatus">Ready to listen</span></div>
+    </div>
+    <div class="player-controls">
+      <button id="playBtn" class="play-btn" aria-label="Play" title="Play">▶</button>
+      <div class="volume-wrap"><span>VOL</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div>
+    </div>
+    <audio id="audio" preload="none"></audio>
+  </section>
+
+  <script src="stations.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
+    }
+  </script>
+</body>
+</html>
